@@ -22,7 +22,7 @@ button:hover{transform:translateY(-2px)}button:focus-visible,input:focus-visible
 button.secondary{background:#edf0f2;color:var(--ink)}
 .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .progress{height:12px;border-radius:20px;background:#eee9e2;overflow:hidden;margin:16px 0}
-.fill{height:100%;width:42%;background:#a6192e;border-radius:20px;transition:width .25s}
+.fill{height:100%;width:12%;background:#a6192e;border-radius:20px;transition:width .25s}
 input[type=range]{width:100%;accent-color:var(--purple)}
 .notice{background:#edf0f2;border-radius:4px;padding:16px;margin-top:16px}
 .quote{font-size:1.25rem;font-weight:700;min-height:84px;letter-spacing:-.02em}
@@ -57,7 +57,7 @@ footer{padding:26px 7vw;border-top:1px solid #cbd3da;color:var(--muted);font-siz
 <h2>Índice oficial de batería social</h2>
 <div class="big"><span id="level">12</span><small style="font-size:1rem;color:#596875"> / 100</small></div>
 <input id="mood" type="range" min="0" max="100" value="12" aria-label="Nivel de batería social">
-<div class="progress"><div class="fill" id="bar"></div></div>
+<div class="progress" id="bar" role="progressbar" aria-label="Batería social" aria-valuemin="0" aria-valuemax="100" aria-valuenow="12"><div class="fill"></div></div>
 <p class="muted" id="status">Modo ahorro extremo. Se recomienda cancelar planes y existir horizontalmente.</p>
 <div class="actions"><button id="rest">Solicitar permiso para descansar</button><button class="secondary" id="reset">Recalcular el desastre</button></div>
 <div class="notice" id="reply" aria-live="polite">Su solicitud está pendiente. El sistema está procesando su agotamiento. Disculpe las molestias.</div>
@@ -90,7 +90,7 @@ footer{padding:26px 7vw;border-top:1px solid #cbd3da;color:var(--muted);font-siz
 <footer><span>Ministerio del Bajón · Departamento de “vamos viendo” · Web de parodia</span><span>No somos felices, pero tenemos página web.</span><span>Identidad gráfica de referencia: Ministerio de Educación, FP y Deportes · Wikimedia Commons · CC BY 4.0</span></footer>
 <script>
 const slider=document.querySelector('#mood'),level=document.querySelector('#level'),bar=document.querySelector('#bar'),status=document.querySelector('#status'),reply=document.querySelector('#reply');
-function update(){const n=+slider.value;level.textContent=n;bar.style.width=n+'%';status.textContent=n<20?'Modo ahorro extremo. Se recomienda cancelar planes y existir horizontalmente.':n<45?'Energía limitada. Se autoriza una (1) tarea pequeña.':n<75?'Sistema operativo funcional, aunque con pestañas abiertas de más.':'Batería sorprendentemente decente. No hacer promesas para mañana.'}
+function update(){const n=+slider.value;level.textContent=n;bar.setAttribute('aria-valuenow',n);bar.firstElementChild.style.width=n+'%';status.textContent=n<20?'Modo ahorro extremo. Se recomienda cancelar planes y existir horizontalmente.':n<45?'Energía limitada. Se autoriza una (1) tarea pequeña.':n<75?'Sistema operativo funcional, aunque con pestañas abiertas de más.':'Batería sorprendentemente decente. No hacer promesas para mañana.'}
 slider.addEventListener('input',update);
 document.querySelector('#rest').addEventListener('click',()=>{reply.textContent='APROBADO. Descansar no requiere justificar la solicitud. El comité recomienda manta, agua y cero culpa.'});
 document.querySelector('#reset').addEventListener('click',()=>{slider.value=12;update();reply.textContent='Evaluación reiniciada. El departamento agradece su colaboración involuntaria.'});
