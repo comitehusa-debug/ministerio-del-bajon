@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ministerio del Bajón — Gestión emocional en prácticas</title>
+<style>
+:root{--ink:#242424;--muted:#5b6570;--paper:#f5f6f7;--card:#ffffff;--purple:#a6192e;--pink:#f0c9d2;--lime:#e7edf2}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:18px 7vw;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #d5d9dd;font-size:.88rem}
+.logo{font-weight:900;letter-spacing:.04em}.stamp{color:var(--muted);font-size:.76rem}
+main{max-width:1080px;margin:auto;padding:62px 7vw 80px}
+.eyebrow{font-size:.78rem;text-transform:uppercase;letter-spacing:.16em;color:#a6192e;font-weight:800}
+h1{font-size:clamp(3rem,8vw,6.8rem);line-height:.91;letter-spacing:-.075em;margin:18px 0 24px;max-width:850px}
+h1 span{color:var(--purple)}.intro{max-width:590px;font-size:1.15rem;color:#465563}
+.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;margin-top:44px}
+.card{background:var(--card);border:1px solid #d5d9dd;border-radius:4px;padding:26px;box-shadow:0 12px 35px #3930440b}
+.card h2{margin:0 0 8px;font-size:1.35rem;letter-spacing:-.03em}.muted{color:var(--muted)}
+.big{font-size:3.2rem;font-weight:900;letter-spacing:-.07em;margin:12px 0}
+button{border:0;border-radius:4px;padding:12px 18px;background:#a6192e;color:white;font-weight:750;cursor:pointer;transition:transform .15s,opacity .15s}
+button:hover{transform:translateY(-2px)}button:focus-visible,input:focus-visible{outline:3px solid var(--purple);outline-offset:3px}
+button.secondary{background:#edf0f2;color:var(--ink)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.progress{height:12px;border-radius:20px;background:#eee9e2;overflow:hidden;margin:16px 0}
+.fill{height:100%;width:42%;background:#a6192e;border-radius:20px;transition:width .25s}
+input[type=range]{width:100%;accent-color:var(--purple)}
+.notice{background:#edf0f2;border-radius:4px;padding:16px;margin-top:16px}
+.quote{font-size:1.25rem;font-weight:700;min-height:84px;letter-spacing:-.02em}
+.tag{display:inline-block;background:var(--lime);padding:4px 10px;border-radius:3px;font-size:.75rem;font-weight:800}
+.list{padding-left:20px}.list li{margin:8px 0}
+footer{padding:26px 7vw;border-top:1px solid #cbd3da;color:var(--muted);font-size:.85rem;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(max-width:720px){header{padding:16px 6vw}main{padding:44px 6vw 60px}.grid{grid-template-columns:1fr}h1{font-size:clamp(3.2rem,16vw,5rem)}}
+</style>
+</head>
+<body>
+<div style="background:#333333;color:white;padding:7px 7vw;font-size:.78rem">Gobierno de España <span style="float:right">Accesibilidad · Atención a la ciudadanía · Sede electrónica</span></div>
+<header style="background:#fff;display:flex;align-items:center;gap:22px;flex-wrap:wrap">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/0/04/Logotipo_del_Ministerio_de_Educaci%C3%B3n%2C_Formaci%C3%B3n_Profesional_y_Deportes.svg" alt="Logotipo del Ministerio de Educación, Formación Profesional y Deportes (referencia de identidad visual)" style="display:block;width:min(420px,100%);height:auto">
+  <div style="border-left:3px solid #a6192e;padding-left:18px">
+    <div class="logo" style="font-size:1.05rem">MINISTERIO DEL BAJÓN</div>
+    <div class="stamp">SECRETARÍA GENERAL DEL AGOTAMIENTO</div>
+  </div>
+</header>
+<nav style="background:#a6192e;color:white;padding:11px 7vw;font-size:.88rem;display:flex;gap:24px;flex-wrap:wrap">
+  <span>Inicio</span><span>Servicios a la ciudadanía</span><span>Trámites y solicitudes</span><span>Atención al bajón</span>
+</nav>
+<div style="background:#fff4f4;border-bottom:1px solid #e5c4ca;padding:9px 7vw;color:#7e1526;font-size:.78rem;font-weight:700">
+  AVISO: ESTA ES UNA WEB DE PARODIA SIN RELACIÓN OFICIAL CON EL GOBIERNO DE ESPAÑA.
+</div>
+<main>
+<div class="eyebrow">Sede electrónica · Ministerio del Bajón</div>
+<h1>Hoy tampoco<br>somos <span>un anuncio</span><br>de yogur.</h1>
+<p class="intro">Gestionamos el bajón con recursos limitados, una manta de dudosa procedencia y un compromiso firme con no convertir cada martes en una oportunidad de crecimiento personal.</p>
+<div class="grid">
+<section class="card">
+<span class="tag">FORMULARIO 00-B</span>
+<h2>Índice oficial de batería social</h2>
+<div class="big"><span id="level">12</span><small style="font-size:1rem;color:#596875"> / 100</small></div>
+<input id="mood" type="range" min="0" max="100" value="12" aria-label="Nivel de batería social">
+<div class="progress"><div class="fill" id="bar"></div></div>
+<p class="muted" id="status">Modo ahorro extremo. Se recomienda cancelar planes y existir horizontalmente.</p>
+<div class="actions"><button id="rest">Solicitar permiso para descansar</button><button class="secondary" id="reset">Recalcular el desastre</button></div>
+<div class="notice" id="reply" aria-live="polite">Su solicitud está pendiente. El sistema está procesando su agotamiento. Disculpe las molestias.</div>
+</section>
+<section class="card">
+<span class="tag">GENERADOR AUTOMÁTICO</span>
+<h2>Excusa perfectamente válida</h2>
+<p class="quote" id="excuse">«No puedo, tengo una reunión importante con el techo.»</p>
+<button class="secondary" id="newExcuse">Emitir otra excusa</button>
+<hr style="border:0;border-top:1px solid #eee8df;margin:24px 0">
+<h2>Objetivos del día</h2>
+<ul class="list">
+<li>Beber un poco de agua. Hidratación: el DLC de estar vivo.</li>
+<li>Comer algo, aunque no sea una experiencia gastronómica.</li>
+<li>Responder un mensaje si queda energía. Si no, mañana también existe.</li>
+</ul>
+</section>
+<section class="card">
+<h2>Comunicado institucional</h2>
+<p>Recordatorio: tu productividad no determina tu valor. No tienes que convertir un día difícil en una lección inspiradora, ni ganarte el derecho a descansar.</p>
+<p class="muted">Este ministerio reconoce oficialmente el derecho a estar regular sin presentar una memoria de actividades.</p>
+</section>
+<section class="card">
+<h2>Soporte técnico humano</h2>
+<p>La parodia es para reírnos un poco del caos, no para decirte que lo que sientes no importa. Si el bajón lleva tiempo, pesa mucho o te está complicando el día a día, contárselo a alguien de confianza o a un profesional puede ayudar.</p>
+<p class="muted">Si estás en peligro inmediato, llama al número de emergencias de tu país o acude a urgencias.</p>
+</section>
+</div>
+</main>
+<footer><span>Ministerio del Bajón · Departamento de “vamos viendo” · Web de parodia</span><span>No somos felices, pero tenemos página web.</span><span>Identidad gráfica de referencia: Ministerio de Educación, FP y Deportes · Wikimedia Commons · CC BY 4.0</span></footer>
+<script>
+const slider=document.querySelector('#mood'),level=document.querySelector('#level'),bar=document.querySelector('#bar'),status=document.querySelector('#status'),reply=document.querySelector('#reply');
+function update(){const n=+slider.value;level.textContent=n;bar.style.width=n+'%';status.textContent=n<20?'Modo ahorro extremo. Se recomienda cancelar planes y existir horizontalmente.':n<45?'Energía limitada. Se autoriza una (1) tarea pequeña.':n<75?'Sistema operativo funcional, aunque con pestañas abiertas de más.':'Batería sorprendentemente decente. No hacer promesas para mañana.'}
+slider.addEventListener('input',update);
+document.querySelector('#rest').addEventListener('click',()=>{reply.textContent='APROBADO. Descansar no requiere justificar la solicitud. El comité recomienda manta, agua y cero culpa.'});
+document.querySelector('#reset').addEventListener('click',()=>{slider.value=12;update();reply.textContent='Evaluación reiniciada. El departamento agradece su colaboración involuntaria.'});
+const excuses=['«No puedo, tengo una reunión importante con el techo.»','«Mi energía está en mantenimiento. Disculpe las molestias.»','«He quedado con mi planta para mirarnos en silencio.»','«Hoy mi gran plan es no añadir más pestañas al navegador mental.»','«Estoy esperando a que cargue el personaje.»','«No es que no quiera: es que mi batería tiene la emoción de una patata.»'];
+document.querySelector('#newExcuse').addEventListener('click',()=>{document.querySelector('#excuse').textContent=excuses[Math.floor(Math.random()*excuses.length)]});
+update();
+</script>
+</body></html>
